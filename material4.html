@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demokrati och diktatur</title>
+  <link rel="icon" type="image/png" href="plus-icon personal.png">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #172033;
+    }
+
+    header {
+      background: #101c35;
+      color: white;
+      padding: 18px 30px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #245b9e;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    .heading {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #687386;
+      font-size: 17px;
+    }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .box {
+      display: block;
+      background: white;
+      border-radius: 16px;
+      padding: 32px 25px;
+      min-height: 220px;
+      text-decoration: none;
+      color: #172033;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.13);
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 18px;
+    }
+
+    .box h2 {
+      margin: 0 0 10px;
+      font-size: 25px;
+    }
+
+    .box p {
+      margin: 0;
+      color: #687386;
+      line-height: 1.5;
+    }
+
+    .open {
+      display: inline-block;
+      margin-top: 22px;
+      color: #245b9e;
+      font-weight: bold;
+    }
+
+    @media (max-width: 750px) {
+      .boxes {
+        grid-template-columns: 1fr;
+      }
+
+      .box {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    PLUS | LÄRARplus
+  </header>
+
+  <main class="container">
+
+    <a class="back" href="index.html">← Tillbaka</a>
+
+    <section class="heading">
+      <h1>Demokrati och diktatur</h1>
+      <p class="subtitle">Kursmaterial</p>
+    </section>
+
+    <section class="boxes">
+
+   <main>
+  <div class="box">
+    <div class="icon">📺</div>
+    <h2>Demokratiska grundregler</h2>
+    <p>Se videon direkt här.</p>
+
+    <div class="video-player" id="player">
+      <video id="video" src="Demokrati_diktatur_1demokratiskaregler-2026-11-03 17_13.mp4" playsinline></video>
+
+      <div class="controls">
+        <button id="play">▶</button>
+        <span id="time">0:00 / 0:00</span>
+        <input id="progress" type="range" min="0" max="1000" value="0">
+        <button id="mute">🔊</button>
+        <input id="volume" type="range" min="0" max="1" step="0.05" value="1">
+        <button id="fullscreen">⛶</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+.video-player {
+  width: 100%;
+  background: #151515;
+  border-radius: 14px;
+  overflow: hidden;
+  color: white;
+}
+
+.video-player video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+  object-fit: contain;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.controls button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.controls span {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#progress {
+  flex: 1;
+  min-width: 30px;
+}
+
+#volume {
+  width: 65px;
+}
+
+.video-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: f;
+}
+
+.video-player:fullscreen video {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+</style>
+
+<script>
+const video = document.getElementById("video");
+const player = document.getElementById("player");
+const play = document.getElementById("play");
+const progress = document.getElementById("progress");
+const time = document.getElementById("time");
+const mute = document.getElementById("mute");
+const volume = document.getElementById("volume");
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return m + ":" + String(s).padStart(2, "0");
+}
+
+play.onclick = () => {
+  if (video.paused) video.play();
+  else video.pause();
+};
+
+video.onplay = () => play.textContent = "❚❚";
+video.onpause = () => play.textContent = "▶";
+
+video.ontimeupdate = () => {
+  progress.value = video.duration
+    ? video.currentTime / video.duration * 1000 : 0;
+
+  time.textContent =
+    formatTime(video.currentTime) + " / " + formatTime(video.duration);
+};
+
+progress.oninput = () => {
+  if (video.duration) {
+    video.currentTime = progress.value / 1000 * video.duration;
+  }
+};
+
+mute.onclick = () => {
+  video.muted = !video.muted;
+  mute.textContent = video.muted ? "🔇" : "🔊";
+};
+
+volume.oninput = () => {
+  video.volume = Number(volume.value);
+  video.muted = video.volume === 0;
+  mute.textContent = video.muted ? "🔇" : "🔊";
+};
+
+document.getElementById("fullscreen").onclick = () => {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    player.requestFullscreen();
+  }
+};
+</script>
+
+</script>
+
+</body>
+</html>
